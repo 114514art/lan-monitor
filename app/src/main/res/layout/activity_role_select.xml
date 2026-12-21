@@ -1,180 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    身份选择页：两张大圆角卡片，整块可点。
-    监控方用主色容器，受控方用次色容器，一眼能区分。
--->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="@dimen/space_l"
-        android:paddingTop="@dimen/space_xl"
-        android:text="@string/app_name"
-        android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-        android:textColor="?attr/colorPrimary" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="@dimen/space_l"
-        android:paddingTop="@dimen/space_s"
-        android:paddingBottom="@dimen/space_xl"
-        android:text="选择身份"
-        android:textAppearance="@style/TextAppearance.Material3.DisplaySmall"
-        android:textColor="?attr/colorOnSurface" />
-
-    <!-- 监控方 -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/btnRoleMonitor"
-        style="@style/Widget.DW.Card.Hero"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/space_l"
-        android:clickable="true"
-        android:focusable="true">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="@dimen/space_xl">
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.DW.IconBadge"
-                android:layout_width="@dimen/icon_badge_large"
-                android:layout_height="@dimen/icon_badge_large"
-                app:cardBackgroundColor="?attr/colorPrimary">
-
-                <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_monitor"
-                    android:importantForAccessibility="no"
-                    app:tint="?attr/colorOnPrimary" />
-            </com.google.android.material.card.MaterialCardView>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="@dimen/space_l"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="我是监控方"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-                    android:textColor="?attr/colorOnPrimaryContainer" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_xs"
-                    android:text="连接对方手机，查看使用时长并远程设置应用限制。本机不需要任何权限。"
-                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                    android:textColor="?attr/colorOnPrimaryContainer"
-                    android:alpha="0.8"
-                    android:lineSpacingExtra="2dp" />
-
-            </LinearLayout>
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginStart="@dimen/space_s"
-                android:src="@drawable/ic_chevron_right"
-                android:importantForAccessibility="no"
-                app:tint="?attr/colorOnPrimaryContainer" />
-
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- 受控方 -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/btnRoleControlled"
-        style="@style/Widget.DW.Card"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/space_l"
-        android:layout_marginTop="@dimen/space_m"
-        app:cardBackgroundColor="?attr/colorSecondaryContainer"
-        android:clickable="true"
-        android:focusable="true">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="@dimen/space_xl">
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.DW.IconBadge"
-                android:layout_width="@dimen/icon_badge_large"
-                android:layout_height="@dimen/icon_badge_large"
-                app:cardBackgroundColor="?attr/colorSecondary">
-
-                <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_phone"
-                    android:importantForAccessibility="no"
-                    app:tint="?attr/colorOnSecondary" />
-            </com.google.android.material.card.MaterialCardView>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="@dimen/space_l"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="我是受控方"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-                    android:textColor="?attr/colorOnSecondaryContainer" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_xs"
-                    android:text="统计本机各应用使用时长，开启共享后供监控方查看与管理。"
-                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                    android:textColor="?attr/colorOnSecondaryContainer"
-                    android:alpha="0.8"
-                    android:lineSpacingExtra="2dp" />
-
-            </LinearLayout>
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginStart="@dimen/space_s"
-                android:src="@drawable/ic_chevron_right"
-                android:importantForAccessibility="no"
-                app:tint="?attr/colorOnSecondaryContainer" />
-
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="@dimen/space_l"
-        android:paddingTop="@dimen/space_l"
-        android:text="选择后可随时在页面右上角「切换身份」重新选择"
-        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-        android:textColor="?attr/colorOnSurfaceVariant" />
-
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_vertical" android:padding="@dimen/space_xl">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:textAppearance="@style/TextAppearance.Material3.BodyMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_marginBottom="32dp" android:text="这台手机是？" android:textAppearance="@style/TextAppearance.Material3.HeadlineLarge" android:textColor="?attr/colorOnSurface" android:fontFamily="sans-serif-light" />
+<com.google.android.material.card.MaterialCardView android:id="@+id/btnRoleControlled" style="@style/Widget.DW.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:clickable="true" android:focusable="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="@dimen/space_xl">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="受控方" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:textColor="?attr/colorOnSurface" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="统计本机使用时长，开启共享后可被查看和管理。" android:textAppearance="@style/TextAppearance.Material3.BodyMedium" android:textColor="?attr/colorOnSurfaceVariant" />
 </LinearLayout>
+<ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_marginStart="@dimen/space_l" android:src="@drawable/ic_chevron_right" android:importantForAccessibility="no" app:tint="?attr/colorOnSurfaceVariant" />
+</LinearLayout></com.google.android.material.card.MaterialCardView>
+
+<com.google.android.material.card.MaterialCardView android:id="@+id/btnRoleMonitor" style="@style/Widget.DW.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_m" android:clickable="true" android:focusable="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="@dimen/space_xl">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="监控方" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:textColor="?attr/colorOnSurface" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="查看对方使用时长、远程设置限制。本机无需权限。" android:textAppearance="@style/TextAppearance.Material3.BodyMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout>
+<ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_marginStart="@dimen/space_l" android:src="@drawable/ic_chevron_right" android:importantForAccessibility="no" app:tint="?attr/colorOnSurfaceVariant" />
+</LinearLayout></com.google.android.material.card.MaterialCardView>
+
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xl" android:gravity="center" android:text="之后可在页面右上角切换身份" android:textAppearance="@style/TextAppearance.Material3.BodySmall" android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout></ScrollView>

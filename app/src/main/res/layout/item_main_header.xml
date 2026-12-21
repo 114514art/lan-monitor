@@ -1,16 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    受控方主页头部（跨两列）：
-    权限提示卡 → 今日总时长主卡片 → 四个快捷入口 → 状态信息卡 → "应用"分组标题
--->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingHorizontal="@dimen/space_xs">
-
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/space_xs">
     <!-- 未授权提示：错误容器色卡片 -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/layoutPermissionHint"
@@ -46,355 +35,49 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- 主视觉：今日总时长 -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/tileTotal"
-        style="@style/Widget.DW.Card.Hero"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_s">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="@dimen/space_xl">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="今日使用时长"
-                android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                android:textColor="?attr/colorOnPrimaryContainer" />
-
-            <TextView
-                android:id="@+id/tvTotalUsage"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_xs"
-                android:text="0分钟"
-                android:textAppearance="@style/TextAppearance.Material3.DisplaySmall"
-                android:textColor="?attr/colorOnPrimaryContainer"
-                android:maxLines="1"
-                android:ellipsize="end"
-                tools:text="2小时13分钟" />
-
-
-        </LinearLayout>
-
-        <ImageView
-            android:layout_width="84dp"
-            android:layout_height="84dp"
-            android:layout_gravity="end|bottom"
-            android:layout_margin="@dimen/space_l"
-            android:alpha="0.2"
-            android:src="@drawable/ic_clock"
-            android:importantForAccessibility="no"
-            app:tint="?attr/colorOnPrimaryContainer" />
-
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- 四个快捷入口：共享 / 访问密码 / 无障碍 / 电池白名单 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/quick_tile_height"
-        android:layout_marginTop="@dimen/space_s"
-        android:orientation="horizontal">
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/tileShare"
-            style="@style/Widget.DW.Card"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:padding="@dimen/space_s">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/badgeShare"
-                    style="@style/Widget.DW.IconBadge"
-                    android:layout_width="@dimen/icon_badge"
-                    android:layout_height="@dimen/icon_badge">
-
-                    <ImageView
-                        android:id="@+id/ivShareTile"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_share"
-                        android:importantForAccessibility="no"
-                        app:tint="?attr/colorOnSurfaceVariant" />
-                </com.google.android.material.card.MaterialCardView>
-
-                <TextView
-                    android:id="@+id/tvShareTile"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_s"
-                    android:text="共享"
-                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:maxLines="1" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/tilePassword"
-            style="@style/Widget.DW.Card"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:layout_marginStart="@dimen/space_s"
-            android:clickable="true"
-            android:focusable="true">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:padding="@dimen/space_s">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/badgePassword"
-                    style="@style/Widget.DW.IconBadge"
-                    android:layout_width="@dimen/icon_badge"
-                    android:layout_height="@dimen/icon_badge">
-
-                    <ImageView
-                        android:id="@+id/ivPasswordTile"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_lock"
-                        android:importantForAccessibility="no"
-                        app:tint="?attr/colorOnSurfaceVariant" />
-                </com.google.android.material.card.MaterialCardView>
-
-                <TextView
-                    android:id="@+id/tvPasswordTile"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_s"
-                    android:text="密码"
-                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:maxLines="1" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/tileAccessibility"
-            style="@style/Widget.DW.Card"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:layout_marginStart="@dimen/space_s"
-            android:clickable="true"
-            android:focusable="true">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:padding="@dimen/space_s">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/badgeAccessibility"
-                    style="@style/Widget.DW.IconBadge"
-                    android:layout_width="@dimen/icon_badge"
-                    android:layout_height="@dimen/icon_badge">
-
-                    <ImageView
-                        android:id="@+id/ivAccessibilityTile"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_accessibility"
-                        android:importantForAccessibility="no"
-                        app:tint="?attr/colorOnSurfaceVariant" />
-                </com.google.android.material.card.MaterialCardView>
-
-                <TextView
-                    android:id="@+id/tvAccessibilityTile"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_s"
-                    android:text="无障碍"
-                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:maxLines="1" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/tileBattery"
-            style="@style/Widget.DW.Card"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:layout_marginStart="@dimen/space_s"
-            android:clickable="true"
-            android:focusable="true">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:padding="@dimen/space_s">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/badgeBattery"
-                    style="@style/Widget.DW.IconBadge"
-                    android:layout_width="@dimen/icon_badge"
-                    android:layout_height="@dimen/icon_badge">
-
-                    <ImageView
-                        android:id="@+id/ivBatteryTile"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_battery"
-                        android:importantForAccessibility="no"
-                        app:tint="?attr/colorOnSurfaceVariant" />
-                </com.google.android.material.card.MaterialCardView>
-
-                <TextView
-                    android:id="@+id/tvBatteryTile"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_s"
-                    android:text="电池"
-                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:maxLines="1" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-    </LinearLayout>
-
-    <!-- 状态信息卡：共享地址 / 限制配置 -->
-    <com.google.android.material.card.MaterialCardView
-        style="@style/Widget.DW.Card"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_s"
-        app:cardBackgroundColor="?attr/colorSurfaceContainerLow">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="@dimen/space_l">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_marginEnd="@dimen/space_s"
-                    android:src="@drawable/ic_link"
-                    android:importantForAccessibility="no"
-                    app:tint="?attr/colorOnSurfaceVariant" />
-
-                <TextView
-                    android:id="@+id/tvShareStatus"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="局域网共享：未开启"
-                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                    android:textColor="?attr/colorOnSurfaceVariant" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_s"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_marginEnd="@dimen/space_s"
-                    android:src="@drawable/ic_tune"
-                    android:importantForAccessibility="no"
-                    app:tint="?attr/colorOnSurfaceVariant" />
-
-                <TextView
-                    android:id="@+id/tvBlockStatus"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="应用限制：未设置"
-                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:lineSpacingExtra="2dp" />
-            </LinearLayout>
-
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- "应用"分组标题 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_xl"
-        android:layout_marginBottom="@dimen/space_xs"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
-        <ImageView
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:layout_marginEnd="@dimen/space_s"
-            android:src="@drawable/ic_apps"
-            android:importantForAccessibility="no"
-            app:tint="?attr/colorOnSurfaceVariant" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="应用"
-            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-            android:textColor="?attr/colorOnSurface" />
-
-        <TextView
-            android:id="@+id/tvAppCount"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_pill"
-            android:backgroundTint="?attr/colorSurfaceContainerHigh"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="3dp"
-            android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            tools:text="共 37 个" />
-
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvEmpty"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_m"
-        android:gravity="center"
-        android:text="没有匹配的应用"
-        android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:visibility="gone" />
-
+<!-- 今日时长：页面唯一焦点 -->
+<LinearLayout android:id="@+id/tileTotal" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/space_s" android:paddingTop="@dimen/space_xl" android:paddingBottom="32dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="今日使用" android:textAppearance="@style/TextAppearance.Material3.BodyMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+<TextView android:id="@+id/tvTotalUsage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0分钟" android:maxLines="1" android:textAppearance="@style/TextAppearance.Material3.DisplayMedium" android:textColor="?attr/colorOnSurface" android:fontFamily="sans-serif-light" android:textSize="48sp" />
+</LinearLayout>
+<!-- 快捷入口：合并为一张卡片 -->
+<com.google.android.material.card.MaterialCardView style="@style/Widget.DW.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/quick_tile_height" android:orientation="horizontal">
+<com.google.android.material.card.MaterialCardView android:id="@+id/tileShare" style="@style/Widget.DW.Card" app:cardBackgroundColor="@android:color/transparent" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:clickable="true" android:focusable="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+<com.google.android.material.card.MaterialCardView android:id="@+id/badgeShare" style="@style/Widget.DW.IconBadge" android:layout_width="@dimen/icon_badge" android:layout_height="@dimen/icon_badge">
+<ImageView android:id="@+id/ivShareTile" android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="center" android:src="@drawable/ic_share" android:importantForAccessibility="no" app:tint="?attr/colorOnSurface" />
+</com.google.android.material.card.MaterialCardView>
+<TextView android:id="@+id/tvShareTile" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="共享" android:maxLines="1" android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout></com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView android:id="@+id/tilePassword" style="@style/Widget.DW.Card" app:cardBackgroundColor="@android:color/transparent" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:clickable="true" android:focusable="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+<com.google.android.material.card.MaterialCardView android:id="@+id/badgePassword" style="@style/Widget.DW.IconBadge" android:layout_width="@dimen/icon_badge" android:layout_height="@dimen/icon_badge">
+<ImageView android:id="@+id/ivPasswordTile" android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="center" android:src="@drawable/ic_lock" android:importantForAccessibility="no" app:tint="?attr/colorOnSurface" />
+</com.google.android.material.card.MaterialCardView>
+<TextView android:id="@+id/tvPasswordTile" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="密码" android:maxLines="1" android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout></com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView android:id="@+id/tileAccessibility" style="@style/Widget.DW.Card" app:cardBackgroundColor="@android:color/transparent" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:clickable="true" android:focusable="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+<com.google.android.material.card.MaterialCardView android:id="@+id/badgeAccessibility" style="@style/Widget.DW.IconBadge" android:layout_width="@dimen/icon_badge" android:layout_height="@dimen/icon_badge">
+<ImageView android:id="@+id/ivAccessibilityTile" android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="center" android:src="@drawable/ic_accessibility" android:importantForAccessibility="no" app:tint="?attr/colorOnSurface" />
+</com.google.android.material.card.MaterialCardView>
+<TextView android:id="@+id/tvAccessibilityTile" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="无障碍" android:maxLines="1" android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout></com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView android:id="@+id/tileBattery" style="@style/Widget.DW.Card" app:cardBackgroundColor="@android:color/transparent" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:clickable="true" android:focusable="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+<com.google.android.material.card.MaterialCardView android:id="@+id/badgeBattery" style="@style/Widget.DW.IconBadge" android:layout_width="@dimen/icon_badge" android:layout_height="@dimen/icon_badge">
+<ImageView android:id="@+id/ivBatteryTile" android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="center" android:src="@drawable/ic_battery" android:importantForAccessibility="no" app:tint="?attr/colorOnSurface" />
+</com.google.android.material.card.MaterialCardView>
+<TextView android:id="@+id/tvBatteryTile" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="电池" android:maxLines="1" android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout></com.google.android.material.card.MaterialCardView>
+</LinearLayout></com.google.android.material.card.MaterialCardView>
+<TextView android:id="@+id/tvShareStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_m" android:paddingHorizontal="@dimen/space_s" android:text="局域网共享：未开启" android:textAppearance="@style/TextAppearance.Material3.BodySmall" android:textColor="?attr/colorOnSurfaceVariant" />
+<TextView android:id="@+id/tvBlockStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xs" android:paddingHorizontal="@dimen/space_s" android:text="应用限制：未设置" android:textAppearance="@style/TextAppearance.Material3.BodySmall" android:textColor="?attr/colorOnSurfaceVariant" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:layout_marginBottom="@dimen/space_s" android:paddingHorizontal="@dimen/space_s" android:orientation="horizontal" android:gravity="center_vertical">
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="应用" android:textAppearance="@style/TextAppearance.Material3.TitleMedium" android:textColor="?attr/colorOnSurface" />
+<TextView android:id="@+id/tvAppCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout>
+<TextView android:id="@+id/tvEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="没有匹配的应用" android:visibility="gone" android:textAppearance="@style/TextAppearance.Material3.BodyMedium" android:textColor="?attr/colorOnSurfaceVariant" />
 </LinearLayout>
