@@ -125,22 +125,15 @@ class MainHeaderAdapter(
         active: Boolean,
         text: String
     ) {
+        // 只用图标圆点表达开关状态：开启为实心，关闭为浅灰
         val ctx = container.context
-        if (active) {
-            container.setCardBackgroundColor(Tiles.themeColor(ctx, MaterialR.attr.colorPrimaryContainer))
-            badge.setCardBackgroundColor(Tiles.themeColor(ctx, MaterialR.attr.colorPrimary))
-            icon.imageTintList =
-                ColorStateList.valueOf(Tiles.themeColor(ctx, MaterialR.attr.colorOnPrimary))
-            label.setTextColor(Tiles.themeColor(ctx, MaterialR.attr.colorOnPrimaryContainer))
-        } else {
-            container.setCardBackgroundColor(Tiles.themeColor(ctx, MaterialR.attr.colorSurfaceContainer))
-            badge.setCardBackgroundColor(
-                Tiles.themeColor(ctx, MaterialR.attr.colorSurfaceContainerHighest)
-            )
-            icon.imageTintList =
-                ColorStateList.valueOf(Tiles.themeColor(ctx, MaterialR.attr.colorOnSurfaceVariant))
-            label.setTextColor(Tiles.themeColor(ctx, MaterialR.attr.colorOnSurfaceVariant))
-        }
+        fun color(attr: Int) = Tiles.themeColor(ctx, attr)
+        badge.setCardBackgroundColor(color(
+            if (active) MaterialR.attr.colorPrimary else MaterialR.attr.colorSurfaceContainerHigh))
+        icon.imageTintList = ColorStateList.valueOf(color(
+            if (active) MaterialR.attr.colorOnPrimary else MaterialR.attr.colorOnSurface))
+        label.setTextColor(color(
+            if (active) MaterialR.attr.colorOnSurface else MaterialR.attr.colorOnSurfaceVariant))
         label.text = text
     }
 }
