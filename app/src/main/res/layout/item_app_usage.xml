@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    应用列表项：单列细长卡片。
-    左侧应用图标，中间名称 + 时长，右侧状态角标。底色由 AppUsageAdapter
-    按包名从色调容器里稳定取值，同一个应用每次颜色一致。
+    极简应用排行卡片：左侧圆角图标框 + 右侧名称/等宽时长/动态相对占比条 + 限制状态角标。
 -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardApp"
-    style="@style/Widget.DW.Card"
+    style="@style/Widget.DW.Card.Row"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="@dimen/tile_gap"
-    android:layout_marginVertical="@dimen/space_xs"
+    android:layout_marginBottom="8dp"
     android:clickable="true"
     android:focusable="true">
 
@@ -22,61 +19,95 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingHorizontal="@dimen/space_l"
-        android:paddingVertical="@dimen/space_m">
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp">
 
-        <ImageView
-            android:id="@+id/ivAppIcon"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:src="@mipmap/ic_launcher"
-            android:importantForAccessibility="no" />
+        <!-- 图标底框 -->
+        <FrameLayout
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_app_icon_frame"
+            android:padding="4dp">
+
+            <ImageView
+                android:id="@+id/ivAppIcon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:src="@mipmap/ic_launcher"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="@dimen/space_m"
+            android:layout_marginStart="12dp"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/tvAppLabel"
+            <!-- 第一行：应用名 + 右对齐等宽时长 -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
-                android:textColor="?attr/colorOnSurface"
-                android:maxLines="1"
-                android:ellipsize="end"
-                tools:text="微信" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
-            <TextView
-                android:id="@+id/tvUsageTime"
+                <TextView
+                    android:id="@+id/tvAppLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="14.5sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/ui_text_primary"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    tools:text="微信" />
+
+                <TextView
+                    android:id="@+id/tvUsageTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:textSize="13.5sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/ui_text_secondary"
+                    android:maxLines="1"
+                    tools:text="1h 23m" />
+            </LinearLayout>
+
+            <!-- 第二行：动态占比条 + 可选「已限制」微角标 -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                android:textColor="?attr/colorOnSurfaceVariant"
-                android:maxLines="1"
-                android:ellipsize="end"
-                tools:text="1小时23分钟" />
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <com.example.digitalwellbeing.ui.UsageBarView
+                    android:id="@+id/usageBar"
+                    android:layout_width="0dp"
+                    android:layout_height="4dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tvTileBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_pill"
+                    android:backgroundTint="@color/ui_danger_soft"
+                    android:paddingHorizontal="7dp"
+                    android:paddingVertical="1.5dp"
+                    android:text="已限制"
+                    android:textSize="10sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/ui_on_danger_soft"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+            </LinearLayout>
 
         </LinearLayout>
-
-        <!-- 状态角标：已限制，底色由代码按状态设置 -->
-        <TextView
-            android:id="@+id/tvTileBadge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/space_s"
-            android:background="@drawable/bg_pill"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="3dp"
-            android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
-            android:textColor="?attr/colorOnErrorContainer"
-            android:visibility="gone"
-            tools:text="已限制"
-            tools:visibility="visible" />
-
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>

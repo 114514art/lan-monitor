@@ -3,36 +3,38 @@ package com.example.digitalwellbeing.ui
 import android.content.Context
 import android.graphics.Color
 import androidx.annotation.AttrRes
+import androidx.annotation.ColorRes
+import androidx.core.content.ContextCompat
 import com.google.android.material.color.MaterialColors
 import java.util.concurrent.TimeUnit
 
 /**
- * 主题配色与文案工具。
- *
- * 所有应用卡片统一使用主题的表面容器色，不再按应用区分颜色；
- * 颜色一律从当前主题（含动态取色）里取，深浅色自动适配。
+ * 配色与文案格式化工具。
  */
 object Tiles {
 
-    /** 取当前主题里的某个颜色角色 */
+    fun color(context: Context, @ColorRes resId: Int): Int =
+        ContextCompat.getColor(context, resId)
+
     fun themeColor(context: Context, @AttrRes attr: Int): Int =
         MaterialColors.getColor(context, attr, Color.GRAY)
 
     fun themeColor(context: Context, @AttrRes attr: Int, fallback: Int): Int =
         MaterialColors.getColor(context, attr, fallback)
 
-    /** 卡片上的时长文案：1小时23分钟 / 23分钟 / 不到1分钟 */
+    /** 列表行时长文案：1小时23分 / 23分钟 / <1分钟 */
     fun formatDuration(millis: Long): String {
         val hours = TimeUnit.MILLISECONDS.toHours(millis)
         val minutes = TimeUnit.MILLISECONDS.toMinutes(millis) % 60
         return when {
-            hours > 0 -> "${hours}小时${minutes}分钟"
-            minutes > 0 -> "${minutes}分钟"
-            else -> "不到1分钟"
+            hours > 0 && minutes > 0 -> "${hours}h ${minutes}m"
+            hours > 0 -> "${hours}h"
+            minutes > 0 -> "${minutes}m"
+            else -> "<1m"
         }
     }
 
-    /** 总时长文案：0 小时时只显示分钟，避免出现"0小时13分钟" */
+    /** 英雄卡总时长文案：保留清晰中文单位 */
     fun formatTotal(millis: Long): String {
         val hours = TimeUnit.MILLISECONDS.toHours(millis)
         val minutes = TimeUnit.MILLISECONDS.toMinutes(millis) % 60

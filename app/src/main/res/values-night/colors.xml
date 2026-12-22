@@ -1,43 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Material You 深色配色，与 values/colors.xml 一一对应 -->
+<!--
+    极简高对比深色色板（Obsidian & Graphite）。
+    与 values/colors.xml 一一对应，确保深色模式下层次通透、描边细腻、对比锐利。
+-->
 <resources>
 
-    <color name="md_primary">#4FD8EB</color>
-    <color name="md_on_primary">#00363D</color>
-    <color name="md_primary_container">#004F58</color>
-    <color name="md_on_primary_container">#97F0FF</color>
+    <!-- 品牌与主操作色（冷白） -->
+    <color name="ui_primary">#F4F5F7</color>
+    <color name="ui_on_primary">#0B0D10</color>
+    <color name="ui_primary_container">#F4F5F7</color>
+    <color name="ui_on_primary_container">#0B0D10</color>
 
-    <color name="md_secondary">#B1CBD0</color>
-    <color name="md_on_secondary">#1C3438</color>
-    <color name="md_secondary_container">#334B4F</color>
-    <color name="md_on_secondary_container">#CDE7EA</color>
+    <!-- 次级交互色 -->
+    <color name="ui_secondary">#D5DAE2</color>
+    <color name="ui_on_secondary">#0B0D10</color>
+    <color name="ui_secondary_container">#21252D</color>
+    <color name="ui_on_secondary_container">#F4F5F7</color>
 
-    <color name="md_tertiary">#BAC3EA</color>
-    <color name="md_on_tertiary">#23304D</color>
-    <color name="md_tertiary_container">#3A4664</color>
-    <color name="md_on_tertiary_container">#D9E2FF</color>
+    <!-- 第三色 -->
+    <color name="ui_tertiary">#98A2B3</color>
+    <color name="ui_on_tertiary">#0B0D10</color>
+    <color name="ui_tertiary_container">#1C2027</color>
+    <color name="ui_on_tertiary_container">#E4E7EC</color>
 
-    <color name="md_error">#FFB4AB</color>
-    <color name="md_on_error">#690005</color>
-    <color name="md_error_container">#93000A</color>
-    <color name="md_on_error_container">#FFDAD6</color>
+    <!-- 画布与表面层级 -->
+    <color name="ui_canvas">#0A0C0F</color>
+    <color name="ui_surface">#13161B</color>
+    <color name="ui_surface_subtle">#1B1F27</color>
+    <color name="ui_surface_elevated">#181C23</color>
+    <color name="ui_surface_pressed">#242933</color>
 
-    <color name="md_background">#191C1D</color>
-    <color name="md_on_background">#E1E3E3</color>
-    <color name="md_surface">#191C1D</color>
-    <color name="md_on_surface">#E1E3E3</color>
-    <color name="md_surface_variant">#3F484A</color>
-    <color name="md_on_surface_variant">#BFC8CA</color>
+    <!-- 主视觉卡片（深石墨 + 微亮描边） -->
+    <color name="ui_hero_bg">#161920</color>
+    <color name="ui_hero_border">#2B313C</color>
+    <color name="ui_hero_surface">#20252F</color>
+    <color name="ui_hero_text">#F7F8FA</color>
+    <color name="ui_hero_text_muted">#8E97A6</color>
+    <color name="ui_hero_divider">#262C36</color>
+    <color name="ui_hero_ring_track">#252A35</color>
+    <color name="ui_hero_ring_fill">#F7F8FA</color>
 
-    <color name="md_surface_container_lowest">#0E1112</color>
-    <color name="md_surface_container_low">#191C1D</color>
-    <color name="md_surface_container">#1D2021</color>
-    <color name="md_surface_container_high">#272B2C</color>
-    <color name="md_surface_container_highest">#323536</color>
+    <!-- 文本层级 -->
+    <color name="ui_text_primary">#F4F5F7</color>
+    <color name="ui_text_secondary">#8B94A3</color>
+    <color name="ui_text_tertiary">#586170</color>
 
-    <color name="md_outline">#899294</color>
-    <color name="md_outline_variant">#3F484A</color>
-    <color name="md_inverse_surface">#E1E3E3</color>
-    <color name="md_inverse_on_surface">#2E3132</color>
+    <!-- 极细描边与分割线 -->
+    <color name="ui_border">#22262E</color>
+    <color name="ui_border_strong">#323846</color>
+    <color name="ui_divider">#1D2129</color>
+
+    <!-- 进度条 -->
+    <color name="ui_bar_track">#222630</color>
+    <color name="ui_bar_fill">#F4F5F7</color>
+    <color name="ui_bar_fill_blocked">#FB7185</color>
+
+    <!-- 功能语义色：实时 / 在线 / 启用 -->
+    <color name="ui_live">#34D399</color>
+    <color name="ui_live_soft">#10261F</color>
+    <color name="ui_live_border">#1D493A</color>
+    <color name="ui_on_live_soft">#6EE7B7</color>
+
+    <!-- 功能语义色：限制 / 告警 / 错误 -->
+    <color name="ui_danger">#FB7185</color>
+    <color name="ui_on_danger">#1F070C</color>
+    <color name="ui_danger_soft">#2B1419</color>
+    <color name="ui_danger_border">#4E212B</color>
+    <color name="ui_on_danger_soft">#FDA4AF</color>
+
+    <!-- 功能语义色：提示 -->
+    <color name="ui_warning">#FBBF24</color>
+    <color name="ui_warning_soft">#2A2110</color>
+
+    <!-- 波纹与反馈 -->
+    <color name="ui_ripple">#1FFFFFFF</color>
+    <color name="ui_hero_ripple">#22FFFFFF</color>
 
 </resources>

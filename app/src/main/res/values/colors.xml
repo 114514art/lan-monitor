@@ -1,55 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Material You 浅色配色（种子色：青绿 #006874）。
-    Android 12+ 会被 DynamicColors 的动态取色覆盖；这里是无动态色设备上的回退值。
-    夜间对应值在 values-night/colors.xml。
+    极简高对比浅色色板（Alabaster & Obsidian）。
+    以克制的冷白画布、纯白描边卡片与曜石黑主视觉构成视觉层级；
+    仅在实时共享/已开启（祖母绿）与限制/告警（绯红）上使用功能性点缀色。
+    深色对应值在 values-night/colors.xml。
 -->
 <resources>
 
-    <!-- 主色 -->
-    <color name="md_primary">#006874</color>
-    <color name="md_on_primary">#FFFFFF</color>
-    <color name="md_primary_container">#97F0FF</color>
-    <color name="md_on_primary_container">#001F24</color>
+    <!-- 品牌与主操作色（曜石黑） -->
+    <color name="ui_primary">#0E1014</color>
+    <color name="ui_on_primary">#FFFFFF</color>
+    <color name="ui_primary_container">#0E1014</color>
+    <color name="ui_on_primary_container">#FFFFFF</color>
 
-    <!-- 次色 -->
-    <color name="md_secondary">#4A6265</color>
-    <color name="md_on_secondary">#FFFFFF</color>
-    <color name="md_secondary_container">#CDE7EA</color>
-    <color name="md_on_secondary_container">#051F22</color>
+    <!-- 次级交互色 -->
+    <color name="ui_secondary">#272B33</color>
+    <color name="ui_on_secondary">#FFFFFF</color>
+    <color name="ui_secondary_container">#EAECEF</color>
+    <color name="ui_on_secondary_container">#0E1014</color>
 
-    <!-- 第三色 -->
-    <color name="md_tertiary">#525E7D</color>
-    <color name="md_on_tertiary">#FFFFFF</color>
-    <color name="md_tertiary_container">#D9E2FF</color>
-    <color name="md_on_tertiary_container">#0C1B36</color>
+    <!-- 第三色（中性石板） -->
+    <color name="ui_tertiary">#4B5563</color>
+    <color name="ui_on_tertiary">#FFFFFF</color>
+    <color name="ui_tertiary_container">#F1F3F5</color>
+    <color name="ui_on_tertiary_container">#1F2937</color>
 
-    <!-- 错误 / 限制 -->
-    <color name="md_error">#BA1A1A</color>
-    <color name="md_on_error">#FFFFFF</color>
-    <color name="md_error_container">#FFDAD6</color>
-    <color name="md_on_error_container">#410002</color>
+    <!-- 画布与表面层级 -->
+    <color name="ui_canvas">#F4F5F7</color>
+    <color name="ui_surface">#FFFFFF</color>
+    <color name="ui_surface_subtle">#ECEEF2</color>
+    <color name="ui_surface_elevated">#FFFFFF</color>
+    <color name="ui_surface_pressed">#E5E8EE</color>
 
-    <!-- 背景与表面 -->
-    <color name="md_background">#FAFDFD</color>
-    <color name="md_on_background">#191C1D</color>
-    <color name="md_surface">#FAFDFD</color>
-    <color name="md_on_surface">#191C1D</color>
-    <color name="md_surface_variant">#DBE4E6</color>
-    <color name="md_on_surface_variant">#3F484A</color>
+    <!-- 主视觉反色卡片（曜石黑 Hero） -->
+    <color name="ui_hero_bg">#0E1014</color>
+    <color name="ui_hero_border">#232730</color>
+    <color name="ui_hero_surface">#1A1E26</color>
+    <color name="ui_hero_text">#FFFFFF</color>
+    <color name="ui_hero_text_muted">#9BA3B0</color>
+    <color name="ui_hero_divider">#252A34</color>
+    <color name="ui_hero_ring_track">#262B35</color>
+    <color name="ui_hero_ring_fill">#FFFFFF</color>
 
-    <color name="md_surface_container_lowest">#FFFFFF</color>
-    <color name="md_surface_container_low">#F4F7F8</color>
-    <color name="md_surface_container">#EEF1F2</color>
-    <color name="md_surface_container_high">#E8EBEC</color>
-    <color name="md_surface_container_highest">#E3E6E7</color>
+    <!-- 文本层级 -->
+    <color name="ui_text_primary">#0E1014</color>
+    <color name="ui_text_secondary">#667080</color>
+    <color name="ui_text_tertiary">#949CA9</color>
 
-    <color name="md_outline">#6F797B</color>
-    <color name="md_outline_variant">#BFC8CA</color>
-    <color name="md_inverse_surface">#2E3132</color>
-    <color name="md_inverse_on_surface">#EFF1F1</color>
+    <!-- 极细描边与分割线 -->
+    <color name="ui_border">#E4E7EC</color>
+    <color name="ui_border_strong">#CBD0D9</color>
+    <color name="ui_divider">#ECEEF2</color>
 
-    <!-- 启动图标底色 -->
-    <color name="launcher_background">#006874</color>
+    <!-- 进度条 -->
+    <color name="ui_bar_track">#ECEEF2</color>
+    <color name="ui_bar_fill">#0E1014</color>
+    <color name="ui_bar_fill_blocked">#DC2645</color>
+
+    <!-- 功能语义色：实时 / 在线 / 启用（祖母绿） -->
+    <color name="ui_live">#059669</color>
+    <color name="ui_live_soft">#E7F6F0</color>
+    <color name="ui_live_border">#BCE6D6</color>
+    <color name="ui_on_live_soft">#047857</color>
+
+    <!-- 功能语义色：限制 / 告警 / 错误（绯红） -->
+    <color name="ui_danger">#DC2645</color>
+    <color name="ui_on_danger">#FFFFFF</color>
+    <color name="ui_danger_soft">#FCECEF</color>
+    <color name="ui_danger_border">#F5C7D0</color>
+    <color name="ui_on_danger_soft">#B41E39</color>
+
+    <!-- 功能语义色：提示（琥珀） -->
+    <color name="ui_warning">#B45309</color>
+    <color name="ui_warning_soft">#FEF3E2</color>
+
+    <!-- 波纹与反馈 -->
+    <color name="ui_ripple">#140E1014</color>
+    <color name="ui_hero_ripple">#28FFFFFF</color>
+
+    <!-- 桌面图标底色 -->
+    <color name="launcher_background">#0D0F13</color>
 
 </resources>

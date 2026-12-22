@@ -11,6 +11,7 @@ import android.os.IBinder
 import android.util.Log
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.example.digitalwellbeing.MainActivity
 import com.example.digitalwellbeing.R
 import java.net.Inet4Address
@@ -91,6 +92,7 @@ class ShareForegroundService : Service() {
             // 通知栏小图标必须是纯白单色，原来用的 ic_launcher_foreground 带颜色，
             // 系统只会取 alpha 通道，最后显示成一坨白色圆块
             .setSmallIcon(R.drawable.ic_stat_share)
+            .setColor(ContextCompat.getColor(this, R.color.ui_live))
             .setOngoing(true) // 不可被手动划掉，只能在 App 内关闭
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setContentIntent(openAppIntent)

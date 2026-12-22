@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主视觉卡片内部的微弱径向高光，让纯黑/深石墨更有呼吸层次 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:centerX="0.88"
+        android:centerY="0.18"
+        android:gradientRadius="260dp"
+        android:startColor="#24FFFFFF"
+        android:centerColor="#08FFFFFF"
+        android:endColor="#00FFFFFF" />
+</shape>

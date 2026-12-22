@@ -1,20 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 13+ 主题化图标用的单色层：系统会按壁纸色重新着色 -->
+<!-- Android 13+ 主题化图标单色层 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#80FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M79.03,43.89 A27,27 0 1,1 64.11,28.97" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:pathData="M69.94,49.73 A16.5,16.5 0 1,1 58.27,38.06" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,54 L63.5,44.5" />
+
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M29,21h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8h-14a8,8 0 0,1 -8,-8v-14a8,8 0 0,1 8,-8z" />
+        android:pathData="M54,49.2 A4.8,4.8 0 1,0 54,58.8 A4.8,4.8 0 1,0 54,49.2 Z" />
+
     <path
-        android:fillColor="#B3FFFFFF"
-        android:pathData="M65,21h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8h-14a8,8 0 0,1 -8,-8v-14a8,8 0 0,1 8,-8z" />
-    <path
-        android:fillColor="#B3FFFFFF"
-        android:pathData="M29,57h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8h-14a8,8 0 0,1 -8,-8v-14a8,8 0 0,1 8,-8z" />
-    <path
-        android:fillColor="#80FFFFFF"
-        android:pathData="M65,57h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8h-14a8,8 0 0,1 -8,-8v-14a8,8 0 0,1 8,-8z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M73.1,30.1 A4.8,4.8 0 1,0 73.1,39.7 A4.8,4.8 0 1,0 73.1,30.1 Z" />
+
 </vector>

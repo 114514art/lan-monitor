@@ -1,22 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 间距体系：4 / 8 / 12 / 16 / 24 -->
+    <!-- 间距体系：4 / 8 / 12 / 16 / 20 / 24 / 32 -->
     <dimen name="space_xs">4dp</dimen>
     <dimen name="space_s">8dp</dimen>
     <dimen name="space_m">12dp</dimen>
     <dimen name="space_l">16dp</dimen>
-    <dimen name="space_xl">24dp</dimen>
+    <dimen name="space_xl">20dp</dimen>
+    <dimen name="space_2xl">24dp</dimen>
+    <dimen name="space_3xl">32dp</dimen>
 
-    <!-- 圆角体系：小控件 12 / 卡片 20 / 大卡片 28 -->
+    <!-- 圆角体系 -->
+    <dimen name="radius_xs">8dp</dimen>
     <dimen name="radius_s">12dp</dimen>
-    <dimen name="radius_m">20dp</dimen>
-    <dimen name="radius_l">28dp</dimen>
+    <dimen name="radius_m">16dp</dimen>
+    <dimen name="radius_l">22dp</dimen>
+    <dimen name="radius_xl">26dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
 
-    <!-- 应用卡片网格间距（RecyclerView 左右内边距 12dp，叠加后页边距 16dp） -->
-    <dimen name="tile_gap">4dp</dimen>
+    <!-- 极细描边 -->
+    <dimen name="stroke_hairline">1dp</dimen>
 
-    <!-- 快捷入口卡片高度与图标徽标尺寸 -->
-    <dimen name="quick_tile_height">92dp</dimen>
-    <dimen name="icon_badge">40dp</dimen>
-    <dimen name="icon_badge_large">56dp</dimen>
+    <!-- 控件与图标尺寸 -->
+    <dimen name="top_bar_height">60dp</dimen>
+    <dimen name="search_bar_height">46dp</dimen>
+    <dimen name="control_tile_height">86dp</dimen>
+    <dimen name="icon_box_sm">36dp</dimen>
+    <dimen name="icon_box_md">42dp</dimen>
+    <dimen name="icon_box_lg">52dp</dimen>
+    <dimen name="app_icon_size">40dp</dimen>
 </resources>

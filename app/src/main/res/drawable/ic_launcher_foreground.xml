@@ -1,30 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    启动图标前景：2×2 磁贴 + 左上角时钟指针。
-    安全区 21..87（66dp），四周留白给各厂商的图标裁切。
+    全新启动图标前景：极简雷达脉冲环 + 刻度内弧 + 实时绿灯信标。
+    全部核心元素严格落在 21..87 安全区内，适配圆形/圆角矩形/Squircle 等各种厂商裁切。
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M29,21h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8h-14a8,8 0 0,1 -8,-8v-14a8,8 0 0,1 8,-8z" />
-    <path
-        android:fillColor="#8CFFFFFF"
-        android:pathData="M65,21h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8h-14a8,8 0 0,1 -8,-8v-14a8,8 0 0,1 8,-8z" />
-    <path
-        android:fillColor="#8CFFFFFF"
-        android:pathData="M29,57h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8h-14a8,8 0 0,1 -8,-8v-14a8,8 0 0,1 8,-8z" />
-    <path
-        android:fillColor="#4DFFFFFF"
-        android:pathData="M65,57h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8h-14a8,8 0 0,1 -8,-8v-14a8,8 0 0,1 8,-8z" />
+
+    <!-- 外层雷达信号弧（留白给右上角信标） -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#FF005662"
-        android:strokeWidth="3.5"
+        android:strokeColor="#47FFFFFF"
+        android:strokeWidth="3.2"
         android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M36,28v8l6.5,3.5" />
+        android:pathData="M79.03,43.89 A27,27 0 1,1 64.11,28.97" />
+
+    <!-- 内层精密主环 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F7F8FA"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:pathData="M69.94,49.73 A16.5,16.5 0 1,1 58.27,38.06" />
+
+    <!-- 中心指针指向信标 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F7F8FA"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,54 L63.5,44.5" />
+
+    <!-- 中心轴点 -->
+    <path
+        android:fillColor="#F7F8FA"
+        android:pathData="M54,49.2 A4.8,4.8 0 1,0 54,58.8 A4.8,4.8 0 1,0 54,49.2 Z" />
+
+    <!-- 右上角信标柔和光晕 -->
+    <path
+        android:fillColor="#3D10B981"
+        android:pathData="M73.1,26.1 A8.8,8.8 0 1,0 73.1,43.7 A8.8,8.8 0 1,0 73.1,26.1 Z" />
+
+    <!-- 右上角实时信标核心 -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M73.1,30.1 A4.8,4.8 0 1,0 73.1,39.7 A4.8,4.8 0 1,0 73.1,30.1 Z" />
+
 </vector>

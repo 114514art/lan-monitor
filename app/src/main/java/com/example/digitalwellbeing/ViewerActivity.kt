@@ -1,16 +1,18 @@
 package com.example.digitalwellbeing
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.util.Base64
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.digitalwellbeing.data.ViewerConnectionStore
 import com.example.digitalwellbeing.databinding.ActivityViewerBinding
 import com.example.digitalwellbeing.network.UsageHttpServer
+import com.example.digitalwellbeing.ui.Motion
 import com.example.digitalwellbeing.ui.Tiles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -19,23 +21,22 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.TimeUnit
 
+/**
+ * 监控方远程控制台：带加载动效、连接状态呼吸灯、总时长滚动数字与圆环仪表。
+ */
 class ViewerActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityViewerBinding
     private lateinit var adapter: AppUsageAdapter
 
-    /** 最近一次查询成功的地址，磁贴点击时直接复用，不用再重新输入 */
     private var currentHostAndPort: String? = null
-
-    /** 从对方设备拉到的原始使用数据（不含限制状态，限制状态渲染时单独叠加） */
     private var currentUsageItems: List<UsageDisplayItem> = emptyList()
-
-    /** 当前限制配置的本地缓存，点磁贴时先本地改这个，再整体下发 */
     private val currentBlockedPackages: MutableSet<String> = mutableSetOf()
     private var currentDailyLimitMinutes: Int = 0
+    private var currentTotalMillis: Long = 0L
 
-    /** 每次发起 HTTP 请求前，统一把用户输入的访问密码带上 */
     private fun HttpURLConnection.applyAuthHeader() {
         setRequestProperty(UsageHttpServer.AUTH_HEADER, binding.etAccessPassword.text.toString())
     }
@@ -48,26 +49,28 @@ class ViewerActivity : AppCompatActivity() {
         adapter = AppUsageAdapter { item -> onToggleBlockClicked(item.packageName) }
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.adapter = adapter
-        // 与受控方页面一致：关掉条目动画，避免刷新时新旧卡片短暂重叠
         binding.recyclerView.itemAnimator = null
 
+        Motion.attachPressSpring(binding.btnSwitchRole, 0.95f)
+        Motion.attachPressSpring(binding.btnFetch, 0.975f)
+        Motion.attachPressSpring(binding.btnSendBlockConfig, 0.96f)
+
         binding.btnSwitchRole.setOnClickListener {
-            startActivity(android.content.Intent(this, RoleSelectActivity::class.java))
+            startActivity(Intent(this, RoleSelectActivity::class.java))
             finish()
         }
 
-        // 自动填充上次记住的地址和密码，减少每次手动输入
         binding.etIpAddress.setText(ViewerConnectionStore.getHost(this))
         binding.etAccessPassword.setText(ViewerConnectionStore.getPassword(this))
 
         binding.btnFetch.setOnClickListener {
             val input = binding.etIpAddress.text.toString().trim()
             if (input.isEmpty()) {
-                binding.tvStatus.text = "请输入对方的地址"
+                showStatus("请输入对方的地址", isError = true)
                 return@setOnClickListener
             }
             if (binding.etAccessPassword.text.toString().isEmpty()) {
-                binding.tvStatus.text = "请输入对方设置的访问密码"
+                showStatus("请输入对方设置的访问密码", isError = true)
                 return@setOnClickListener
             }
             fetchUsage(input)
@@ -76,41 +79,112 @@ class ViewerActivity : AppCompatActivity() {
         binding.btnSendBlockConfig.setOnClickListener {
             val host = currentHostAndPort
             if (host == null) {
-                binding.tvBlockConfigStatus.text = "请先查询一次，确认能连上对方设备"
+                showLimitStatus("请先连接查询一次，确认对方设备在线", isError = true)
                 return@setOnClickListener
             }
             syncDailyLimitFromInput()
             lifecycleScope.launch {
                 val ok = postBlockConfig(host)
-                binding.tvBlockConfigStatus.text = if (ok) {
-                    if (currentDailyLimitMinutes > 0) {
-                        "已更新：每日上限 $currentDailyLimitMinutes 分钟"
-                    } else {
-                        "已更新：不限制每日总时长"
-                    }
+                if (ok) {
+                    updateHeroRing()
+                    showLimitStatus(
+                        if (currentDailyLimitMinutes > 0) {
+                            "已下发：每日上限 $currentDailyLimitMinutes 分钟"
+                        } else {
+                            "已下发：不限制每日总时长"
+                        },
+                        isError = false
+                    )
                 } else {
-                    "更新失败：请确认地址、密码正确，且对方已开启共享"
+                    showLimitStatus("更新失败：请确认地址、密码正确，且对方已开启共享", isError = true)
                 }
             }
         }
+
+        updateConnectionBadge(connected = false, label = "未连接")
+        binding.usageRing.setProgress(0f, "—", "待连接", false)
+
+        Motion.entrance(
+            listOf(binding.cardConnect, binding.tileTotal, binding.cardLimits),
+            offsetDp = 14f,
+            staggerMs = 50L,
+            durationMs = 440L
+        )
     }
 
-    /**
-     * 把输入框里的每日上限同步到内存。
-     *
-     * 必须在主线程调用：EditText 只能在 UI 线程读。
-     * 之前只点"更新"才读输入框，导致"填了上限但直接点磁贴限制应用"时，
-     * 下发的是旧上限，输入框里的数字被静默丢掉。
-     */
+    private fun setFetching(loading: Boolean) {
+        binding.btnFetch.isEnabled = !loading
+        binding.btnFetch.text = if (loading) "" else if (currentHostAndPort != null) "刷新数据" else "连接并查询"
+        binding.progressFetch.visibility = if (loading) View.VISIBLE else View.GONE
+    }
+
+    private fun updateConnectionBadge(connected: Boolean, label: String) {
+        binding.dotTopConn.setActive(connected)
+        binding.tvTopConn.text = label
+    }
+
+    private fun showStatus(message: String, isError: Boolean) {
+        if (message.isEmpty()) {
+            Motion.popVisibility(binding.tvStatus, false)
+            return
+        }
+        binding.tvStatus.text = message
+        binding.tvStatus.setTextColor(
+            Tiles.color(this, if (isError) R.color.ui_danger else R.color.ui_text_secondary)
+        )
+        Motion.popVisibility(binding.tvStatus, true)
+    }
+
+    private fun showLimitStatus(message: String, isError: Boolean) {
+        if (message.isEmpty()) {
+            Motion.popVisibility(binding.tvBlockConfigStatus, false)
+            return
+        }
+        binding.tvBlockConfigStatus.text = message
+        binding.tvBlockConfigStatus.setTextColor(
+            Tiles.color(this, if (isError) R.color.ui_danger else R.color.ui_on_live_soft)
+        )
+        Motion.popVisibility(binding.tvBlockConfigStatus, true)
+    }
+
+    private fun updateHeroRing() {
+        if (currentHostAndPort == null) {
+            binding.tvHeroSub.text = "等待拉取对方数据"
+            binding.usageRing.setProgress(0f, "—", "待连接", false)
+            return
+        }
+
+        val totalMinutes = TimeUnit.MILLISECONDS.toMinutes(currentTotalMillis).toFloat()
+        if (currentDailyLimitMinutes > 0) {
+            val ratio = (totalMinutes / currentDailyLimitMinutes.toFloat()).coerceAtLeast(0f)
+            val pct = (ratio * 100f).toInt()
+            binding.tvHeroSub.text = "$currentHostAndPort · 上限 ${currentDailyLimitMinutes}m"
+            binding.usageRing.setProgress(
+                progress = ratio.coerceIn(0f, 1f),
+                centerLabel = "${pct}%",
+                subLabel = if (ratio >= 1f) "已超限" else "上限",
+                warning = ratio >= 1f
+            )
+        } else {
+            val refRatio = (totalMinutes / 480f).coerceIn(0f, 1f)
+            binding.tvHeroSub.text = "已连接 · $currentHostAndPort"
+            binding.usageRing.setProgress(
+                progress = refRatio,
+                centerLabel = "${currentUsageItems.size}",
+                subLabel = "应用",
+                warning = false
+            )
+        }
+    }
+
     private fun syncDailyLimitFromInput() {
         currentDailyLimitMinutes = binding.etDailyLimitMinutes.text.toString().trim().toIntOrNull() ?: 0
     }
 
-    /** 点击某个应用磁贴：本地先切换限制状态，再整体下发给对方，失败则回滚 */
     private fun onToggleBlockClicked(packageName: String) {
         val host = currentHostAndPort
         if (host == null) {
-            binding.tvBlockConfigStatus.text = "请先查询一次，确认能连上对方设备"
+            showLimitStatus("请先连接查询一次，确认对方设备在线", isError = true)
             return
         }
 
@@ -118,23 +192,21 @@ class ViewerActivity : AppCompatActivity() {
 
         val willBlock = !currentBlockedPackages.contains(packageName)
         if (willBlock) currentBlockedPackages.add(packageName) else currentBlockedPackages.remove(packageName)
-        renderItems() // 先本地即时刷新磁贴状态，体验更跟手
+        renderItems()
 
         lifecycleScope.launch {
             val ok = postBlockConfig(host)
             if (ok) {
                 val label = currentUsageItems.find { it.packageName == packageName }?.appLabel ?: packageName
-                binding.tvBlockConfigStatus.text = if (willBlock) "已限制：$label" else "已取消限制：$label"
+                showLimitStatus(if (willBlock) "已限制：$label" else "已取消限制：$label", isError = false)
             } else {
-                // 下发失败，回滚本地状态
                 if (willBlock) currentBlockedPackages.remove(packageName) else currentBlockedPackages.add(packageName)
                 renderItems()
-                binding.tvBlockConfigStatus.text = "操作失败：请确认地址、密码正确，且对方已开启共享"
+                showLimitStatus("操作失败：请确认地址、密码正确，且对方已开启共享", isError = true)
             }
         }
     }
 
-    /** 把当前 currentBlockedPackages + currentDailyLimitMinutes 整体 POST 给对方设备 */
     private suspend fun postBlockConfig(hostAndPort: String): Boolean = withContext(Dispatchers.IO) {
         var connection: HttpURLConnection? = null
         try {
@@ -161,7 +233,6 @@ class ViewerActivity : AppCompatActivity() {
         }
     }
 
-    /** 查询对方当前已保存的限制配置，用来在打开页面时把磁贴状态和输入框对上 */
     private suspend fun fetchBlockConfig(hostAndPort: String) = withContext(Dispatchers.IO) {
         var connection: HttpURLConnection? = null
         try {
@@ -189,14 +260,15 @@ class ViewerActivity : AppCompatActivity() {
             currentBlockedPackages.addAll(packages)
             currentDailyLimitMinutes = json.optInt("dailyLimitMinutes", 0)
         } catch (e: Exception) {
-            // 拿不到已有配置就当作"暂无限制"处理，不影响后续手动设置
+            // 忽略读取失败
         } finally {
             connection?.disconnect()
         }
     }
 
     private fun fetchUsage(hostAndPort: String) {
-        binding.tvStatus.text = "正在查询…"
+        setFetching(true)
+        showStatus("", isError = false)
 
         lifecycleScope.launch {
             val result = withContext(Dispatchers.IO) {
@@ -230,15 +302,18 @@ class ViewerActivity : AppCompatActivity() {
 
             result.onSuccess { json ->
                 if (!json.optBoolean("granted", false)) {
-                    binding.tvStatus.text = "对方尚未开启使用情况访问权限"
+                    setFetching(false)
+                    showStatus("对方尚未开启使用情况访问权限", isError = true)
                     return@onSuccess
                 }
 
-                binding.tvStatus.text = ""
                 currentHostAndPort = hostAndPort
                 ViewerConnectionStore.save(
                     this@ViewerActivity, hostAndPort, binding.etAccessPassword.text.toString()
                 )
+                setFetching(false)
+                showStatus("", isError = false)
+                updateConnectionBadge(connected = true, label = "已连接 · $hostAndPort")
 
                 val appsArray = json.optJSONArray("apps")
                 val items = mutableListOf<UsageDisplayItem>()
@@ -268,30 +343,41 @@ class ViewerActivity : AppCompatActivity() {
                     }
                 }
                 currentUsageItems = items
+                currentTotalMillis = json.optLong("totalMillis", 0L)
 
-                val totalMillis = json.optLong("totalMillis", 0L)
-                binding.tvTotalUsage.text = Tiles.formatTotal(totalMillis)
+                Motion.animateDurationText(
+                    binding.tvTotalUsage,
+                    currentTotalMillis,
+                    Tiles::formatTotal
+                )
 
-                // 拉一下对方现有的限制配置，让磁贴状态和输入框跟对方实际情况保持一致
                 fetchBlockConfig(hostAndPort)
                 binding.etDailyLimitMinutes.setText(
                     if (currentDailyLimitMinutes > 0) currentDailyLimitMinutes.toString() else ""
                 )
+                updateHeroRing()
                 renderItems()
             }.onFailure { e ->
-                binding.tvStatus.text = "查询失败：请确认地址、密码正确，且对方已开启共享（${e.message}）"
+                currentHostAndPort = null
+                currentTotalMillis = 0L
+                setFetching(false)
+                updateConnectionBadge(connected = false, label = "连接失败")
+                showStatus("查询失败：请确认地址、密码正确且对方已开启共享（${e.message}）", isError = true)
+                binding.tvTotalUsage.setTag(R.id.tag_last_millis, 0L)
                 binding.tvTotalUsage.text = "—"
                 currentUsageItems = emptyList()
+                updateHeroRing()
                 renderItems()
             }
         }
     }
 
-    /** 把 currentUsageItems 叠加上 currentBlockedPackages 的限制状态后刷新到磁贴 */
     private fun renderItems() {
         val items = currentUsageItems.map {
             it.copy(isBlocked = currentBlockedPackages.contains(it.packageName))
         }
+        binding.tvAppCount.text = "${items.size} 项"
+        binding.layoutViewerEmpty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
         adapter.submit(items)
     }
 }
