@@ -230,20 +230,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_m">
 
-                <FrameLayout
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/bg_hero_glow" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="@dimen/space_xl">
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hero_glow"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_xl">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -301,7 +293,6 @@
                                 android:layout_height="84dp" />
                         </LinearLayout>
                     </LinearLayout>
-                </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- 远程限额设置 -->

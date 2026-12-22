@@ -80,22 +80,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <FrameLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/bg_hero_glow" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingHorizontal="@dimen/space_xl"
-                android:paddingTop="@dimen/space_xl"
-                android:paddingBottom="14dp">
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hero_glow"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/space_xl"
+            android:paddingTop="@dimen/space_xl"
+            android:paddingBottom="14dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -201,7 +193,6 @@
                 </LinearLayout>
 
             </LinearLayout>
-        </FrameLayout>
     </com.google.android.material.card.MaterialCardView>
 
     <!-- 2×2 控制中心网格 -->
